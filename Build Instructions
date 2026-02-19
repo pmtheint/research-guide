@@ -1,0 +1,235 @@
+# Build Instructions — “Stop Reading Your Research Question.” (Bilingual Landing Page)
+
+Goal: Create a single-page homepage that matches the *look & feel* of https://phyumon.com (minimal, typography-led, lots of whitespace, crisp hierarchy).  
+Key UX: English + Burmese side-by-side on desktop; stacked (one after the other) on mobile.
+
+---
+
+## 1) Overall Look & Feel (match phyumon.com)
+
+**Vibe keywords**
+- Clean, confident, plainspoken
+- Typography first (no heavy visuals needed)
+- Spacious sections, short paragraphs, strong headings
+- Simple nav, clear CTAs, minimal decoration
+
+**Layout**
+- Single column page container, centered
+- Comfortable reading width (avoid wide paragraphs)
+- Generous vertical spacing between sections
+
+**Visual styling**
+- Background: plain (light) with subtle separators if needed (hairline rules)
+- Text: near-black (not pure #000 unless that’s what phyumon.com uses)
+- Links & CTAs: simple, high contrast, minimal styling
+- Cards: only for examples; keep borders subtle, corners slightly rounded, no big shadows
+
+**Hierarchy**
+- H1: big and bold
+- H2: clear, slightly smaller than H1
+- Body: readable, consistent line-height
+- Short punchy lines like phyumon.com (no dense walls of text)
+
+---
+
+## 2) Typography (bilingual-friendly + consistent baseline)
+
+**Font approach**
+- English: match phyumon.com’s font (inspect the live site and reuse the same stack if possible).
+- Burmese: use a Burmese-friendly sans (recommend: `Noto Sans Myanmar` or `Pyidaungsu` as fallback).
+- Keep both sans-serif so the page feels unified.
+
+**Recommended font stacks**
+- English: `Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif`
+- Burmese: `"Noto Sans Myanmar", "Pyidaungsu", system-ui, sans-serif`
+
+**Type scale (suggested)**
+- H1: 44–56px desktop / 34–40px mobile, font-weight 700
+- H2: 24–32px desktop / 22–26px mobile, font-weight 650–700
+- H3: 18–22px, font-weight 650
+- Body: 16–18px, line-height 1.6–1.75
+- Burmese body: slightly larger or same size but *line-height slightly higher* (Burmese reads better with more vertical space).
+
+**Important**
+- Avoid italic for Burmese (often looks odd).
+- Don’t letter-space Burmese.
+- Keep paragraphs short; Burmese blocks should sound spoken and natural.
+
+---
+
+## 3) Responsive Bilingual Layout Rule (must-have)
+
+### Desktop / Tablet (>= 900px)
+- Use a two-column grid for bilingual content blocks:
+  - Left column: English
+  - Right column: Burmese
+- Both columns should align at the top of the section.
+- Column gap: 32–48px
+- Each language block should be the same “type role” (e.g., H2 aligns with H2).
+
+### Mobile (< 900px)
+- Switch to single column
+- Stack order:
+  1) English block
+  2) Burmese block
+- Add a subtle label (optional) like “EN” / “မြန်မာ” above each block on mobile to reduce scanning confusion.
+
+### Implementation pattern (recommended component)
+Create a reusable `BilingualBlock` component:
+- Props:
+  - `enTitle`, `mmTitle` (optional)
+  - `enBody`, `mmBody` (rich text)
+  - `variant`: `default | example | callout`
+- Behavior:
+  - Desktop: `grid-cols-2`
+  - Mobile: `grid-cols-1` and stack
+
+---
+
+## 4) Page Structure (mirror phyumon.com’s simple section rhythm)
+
+### A) Top Navigation (minimal)
+- Left: small “PMT” or site name (optional)
+- Right: anchor links:
+  - About / Examples / Framework / Services / Contact
+- Sticky nav optional; if sticky, keep it subtle (no big shadow).
+
+### B) Hero Section
+- Left-aligned content (like phyumon.com)
+- H1: “Stop Reading Your Research Question.”
+- Subheadline (short)
+- CTA row:
+  - Primary: “Explore Examples”
+  - Secondary: “Book a Session”
+- Under CTA: a short credibility strip (optional) like:
+  - “Bilingual • Practical • Probing-first”
+
+### C) The Problem
+- One bilingual block
+- Use short bullets (like phyumon.com)
+
+### D) The Language Gap
+- One bilingual block
+- Include 1 small example teaser that links/scrolls to Examples section
+
+### E) Examples (core of page)
+- Multiple example cards.
+- Each card includes:
+  - Context (1 sentence)
+  - “Leading question” vs “Better framing”
+  - Probing follow-ups
+- Keep the card layout consistent and very skimmable.
+
+### F) Probing Framework (Probing Ladder)
+- A simple numbered ladder
+- One bilingual block + ladder list
+- Consider a compact “ladder” visual using a vertical list with subtle left border.
+
+### G) Researcher Readiness
+- Bullets + micro callouts
+- One bilingual block
+
+### H) Services / Offer
+- Simple, like phyumon.com: a few short offerings
+- Each service: 1–2 lines max + CTA link
+
+### I) Footer
+- Small, clean: © + contact link + socials
+
+---
+
+## 5) Example Card Design (very important)
+
+**Card styling**
+- Border: 1px subtle (light gray)
+- Radius: 12–16px
+- Padding: 16–20px mobile, 20–24px desktop
+- No heavy shadows. If any, extremely subtle.
+
+**Within each example card, use this internal layout**
+- Title row: Example name (English) + optional small tag (e.g., “Peak hour café”)
+- Then a bilingual block inside the card:
+  - Left: English
+  - Right: Burmese
+- Use clear sub-labels:
+  - “Leading” (bad)
+  - “Better” (good)
+  - “Probe” (follow-ups)
+
+**Micro-interactions (optional)**
+- Accordion for “See probing follow-ups”
+- Default open on desktop, collapsible on mobile
+
+---
+
+## 6) Content Rendering Rules (so the bilingual reads clean)
+
+- Do NOT intermix languages in a single paragraph.
+- Keep English and Burmese as parallel blocks.
+- Maintain consistent headings in both languages.
+- Keep line breaks intentional (Burmese especially benefits from shorter lines).
+
+---
+
+## 7) Accessibility & Readability
+
+- Min contrast ratio: 4.5:1 for body text
+- Ensure Burmese font loads quickly (use `display=swap`)
+- Avoid long line length:
+  - Max container width ~ 960–1040px
+  - Max paragraph width inside each column ~ 42–52ch
+
+---
+
+## 8) Implementation Notes (recommended tech choices)
+
+**If using Tailwind**
+- Container: `max-w-6xl mx-auto px-5 sm:px-8`
+- Section spacing: `py-14 sm:py-20`
+- Bilingual grid:
+  - `grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12`
+- Typography:
+  - Use consistent `prose`-like rules, but avoid Tailwind Typography plugin if it fights Burmese spacing.
+- Buttons:
+  - Minimal: solid + outline
+
+**Fonts**
+- Load:
+  - Inter (if used)
+  - Noto Sans Myanmar
+- Assign by language:
+  - English blocks: `font-sans`
+  - Burmese blocks: `font-myanmar` (custom class)
+
+---
+
+## 9) Match phyumon.com specifically (agent checklist)
+
+Before finalizing:
+1) Inspect https://phyumon.com in devtools:
+   - background color
+   - text color
+   - font family
+   - H1 size
+   - spacing rhythm between sections
+   - button style (if any)
+2) Replicate:
+   - same container width feel
+   - similar nav density
+   - similar heading style (boldness + spacing)
+3) Keep this landing page consistent:
+   - same “minimal, honest, no fluff” tone
+   - no extra gradients, no busy graphics
+
+---
+
+## 10) Deliverable Expectations
+
+- One responsive homepage page
+- Bilingual rendering:
+  - Desktop: side-by-side for all bilingual sections and example cards
+  - Mobile: stacked EN then MM
+- Example cards are the primary content — make them feel easy to scan.
+- Keep it clean enough that the text is the hero.
+
+---

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stop Reading Your Research Question</title>
+  <meta name="description" content="Better research starts with better listening — in any language. A bilingual guide to qualitative research interviewing.">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WRPL0Y3CW"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7WRPL0Y3CW');
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            en: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mm: ['Noto Sans Myanmar', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            text: '#1a1a1a',
+            bg: '#fafafa',
+            accent: '#2563eb',
+            'accent-light': '#eff6ff',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #fafafa;
+      color: #1a1a1a;
+    }
+    .font-mm {
+      font-family: 'Noto Sans Myanmar', system-ui, sans-serif;
+      line-height: 1.8;
+    }
+    .font-en {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Modern polish */
+    h1, h2, h3 {
+      letter-spacing: -0.02em;
+    }
+
+    /* Subtle gradient background for hero */
+    .hero-gradient {
+      background: linear-gradient(135deg, #fafafa 0%, #f0f4f8 100%);
+    }
+
+    /* Card hover effect */
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Smooth transitions for all interactive elements */
+    a, button {
+      transition: all 0.15s ease;
+    }
+
+    /* Better focus states */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    /* Subtle text selection color */
+    ::selection {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    /* Ladder visualization */
+    .ladder {
+      position: relative;
+      padding: 0 20px;
+    }
+    .ladder::before,
+    .ladder::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, #bfdbfe, #3b82f6);
+      border-radius: 2px;
+    }
+    .ladder::before {
+      left: 0;
+    }
+    .ladder::after {
+      right: 0;
+    }
+    .ladder-rung {
+      position: relative;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ladder-rung:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+    }
+    .ladder-rung::before,
+    .ladder-rung::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 20px;
+      height: 4px;
+      background: linear-gradient(to right, #93c5fd, #60a5fa);
+      transform: translateY(-50%);
+    }
+    .ladder-rung::before {
+      left: -20px;
+    }
+    .ladder-rung::after {
+      right: -20px;
+    }
+
+    /* Mobile adjustments for ladder */
+    @media (max-width: 640px) {
+      .ladder {
+        padding: 0 16px;
+      }
+      .ladder-rung::before,
+      .ladder-rung::after {
+        width: 16px;
+      }
+      .ladder-rung::before {
+        left: -16px;
+      }
+      .ladder-rung::after {
+        right: -16px;
+      }
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+  <!-- Navigation -->
+  <nav class="sticky top-0 bg-white/80 backdrop-blur-md border-b border-gray-100/50 z-50">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="font-semibold text-lg">Mon</a>
+      <div class="hidden sm:flex gap-6 text-sm font-medium text-gray-600">
+        <a href="#about" class="hover:text-text transition-colors">About</a>
+        <a href="#examples" class="hover:text-text transition-colors">Examples</a>
+        <a href="#framework" class="hover:text-text transition-colors">Framework</a>
+        <a href="#contact" class="hover:text-text transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="py-20 lg:py-32 hero-gradient">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- English -->
+          <div class="font-en">
+            <h1 class="text-4xl lg:text-5xl font-bold leading-tight mb-6">
+              Stop Reading Your Research Question.
+            </h1>
+            <p class="text-lg lg:text-xl text-gray-700 mb-4">
+              Better research starts with better listening — in any language.
+            </p>
+            <p class="text-base text-gray-600 mb-8">
+              Most teams write beautiful research questions.<br>
+              Then they read them out loud — word for word.<br>
+              <strong>That's where insight dies.</strong>
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#examples" class="inline-block px-6 py-3.5 bg-text text-white font-medium rounded-xl hover:bg-gray-800 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                Explore Examples
+              </a>
+              <a href="http://linkedin.com/in/pmtheint" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3.5 border-2 border-gray-200 text-text font-medium rounded-xl hover:border-gray-400 hover:bg-white hover:shadow-md hover:-translate-y-0.5 transition-all">
+                Book a Session with Me
+              </a>
+            </div>
+          </div>
+          <!-- Burmese -->
+          <div class="font-mm">
+            <h1 class="text-3xl lg:text-4xl font-bold leading-tight mb-6">
+              Research Question တွေ ဖတ်မပြပါနဲ့
+            </h1>
+            <p class="text-lg text-gray-700 mb-4">
+              Research ကောင်းတခုက <strong>နားလည်အောင်နားထောင်ခြင်း</strong>ကနေ စပါတယ်။
+            </p>
+            <p class="text-base text-gray-600">
+              ကျွန်မတို့တွေ customer research တွေလုပ်တဲ့အခါမှာ research question ကို အချိန်ကုန်ခံရေးကြသလောက် interview ထဲရောက်တော့ မေးခွန်းမေးရင် အဲအတိုင်းဖတ်မေးကြတာများပါတယ်။<br>
+              <strong>အဲ့ဒီနေရာမှာပဲ အရေးကြီးတဲ့ insights တွေ ပျောက်သွားတတ်ပါတယ်။</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section id="about" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- English -->
+          <div class="font-en">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">The Problem</h2>
+            <p class="text-lg text-gray-700 mb-4">
+              Your research question is not your interview script.
+            </p>
+            <p class="text-base text-gray-600 mb-4">
+              When teams invest in qualitative research, they often:
+            </p>
+            <ul class="text-base text-gray-600 space-y-2 mb-6">
+              <li>• Form a clear hypothesis</li>
+              <li>• Craft a well-written question</li>
+              <li>• Ask it directly</li>
+              <li>• Move on to the next one</li>
+            </ul>
+            <p class="text-base text-gray-600 mb-4">
+              It feels structured. <strong>But it limits discovery.</strong>
+            </p>
+            <p class="text-lg font-medium">
+              The real expertise lies in probing — not reading.
+            </p>
+          </div>
+          <!-- Burmese -->
+          <div class="font-mm">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">ဖြစ်နေကျပြဿနာ</h2>
+            <p class="text-lg text-gray-700 mb-4">
+              Research question က interview script မဟုတ်ပါဘူး။
+            </p>
+            <p class="text-base text-gray-600 mb-4">
+              Qual research လုပ်မယ်ဆိုရင် လူတော်တော်များများက —
+            </p>
+            <ul class="text-base text-gray-600 space-y-2 mb-6">
+              <li>• Hypothesis တစ်ခုစဉ်းစားမယ်</li>
+              <li>• Research question ကို သေချာရေးမယ်</li>
+              <li>• Interview ထဲမှာ အဲဒီ questionအတိုင်းမေးမယ်</li>
+              <li>• တခုဖြေပြီးရင် နောက်တစ်ခုသွားမယ်</li>
+            </ul>
+            <p class="text-base text-gray-600 mb-4">
+              ရုတ်တရက်ကြည့်ရင် စနစ်ကျတယ်ထင်ရပေမယ့် <strong>ကိုယ်လိုချင်တဲ့ insights က ဒီနည်းနဲ့မရပါဘူး။</strong>
+            </p>
+            <p class="text-lg font-medium">
+              တကယ် skill လိုအပ်တာက probing (open ended မေးခွန်းရဲ့ အဖြေပေါ်လိုက်ပြီး ဆင့်ပွားမေးခြင်း) ပါ၊ စာဖတ်ပြတာမဟုတ်ပါဘူး။
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Language Gap Section -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- English -->
+          <div class="font-en">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">When You Think in English and Interview in Burmese</h2>
+            <p class="text-base text-gray-600 mb-4">
+              Many professionals are academically trained in English.
+            </p>
+            <p class="text-base text-gray-600 mb-4">
+              We form hypotheses like this:
+            </p>
+            <p class="text-base italic text-gray-700 mb-4 pl-4 border-l-2 border-gray-300">
+              "Why did you decide not to complete the transaction?"
+            </p>
+            <p class="text-base text-gray-600 mb-4">
+              Then we translate it into Burmese. But literal translation often sounds:
+            </p>
+            <ul class="text-base text-gray-600 space-y-2 mb-6">
+              <li>• Formal</li>
+              <li>• Slightly accusatory</li>
+              <li>• Distant</li>
+              <li>• Unnatural in everyday speech</li>
+            </ul>
+            <p class="text-lg font-medium">
+              Language shapes comfort. Comfort shapes honesty.
+            </p>
+          </div>
+          <!-- Burmese -->
+          <div class="font-mm">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">English နဲ့စဉ်းစားပြီး မြန်မာလို Interview လုပ်တဲ့အခါ</h2>
+            <p class="text-base text-gray-600 mb-4">
+              ကျွန်မတို့အများစုက စာသင်တဲ့အခါ English နဲ့ပဲ သင်ယူလာကြတာပါ။
+            </p>
+            <p class="text-base text-gray-600 mb-4">
+              အဲတော့ hypothesis စဉ်းစားတဲ့အခါလည်း English နဲ့ပဲ စဉ်းစားမိတတ်ပါတယ် —
+            </p>
+            <p class="text-base italic text-gray-700 mb-4 pl-4 border-l-2 border-gray-300">
+              "Why did you decide not to complete the transaction?"
+            </p>
+            <p class="text-base text-gray-600 mb-4">
+              ဒါကို မြန်မာလိုပြန်မေးတဲ့အခါ တိုက်ရိုက်ဘာသာပြန်ပြီး "လုပ်ကိုင်ချက်တခုအတွက် ဘယ်လိုဆုံးဖြတ်ခဲ့လဲ" ဆိုတာမျိုးပြန်မေးမိတတ်ပါတယ်။ စောစောကစာကြောင်းကို စဥ်းစားကြည့်ပါ English လိုသာပြန်မဖတ်လိုက်ရင် ဆိုလိုရင်းကိုသဘောပေါက်မှာမဟုတ်ပါဘူး အဲ့ဒီလိုမေးတာက —
+            </p>
+            <ul class="text-base text-gray-600 space-y-2 mb-6">
+              <li>• နားလည်မှုလွဲတတ်ပါတယ်</li>
+              <li>• တခါတလေမှာ အနည်းငယ် judge လုပ်နေသလို ထင်ရတတ်တယ်</li>
+              <li>• နေ့စဉ်စကားပြောလို မချောမွေ့နေတာမျိုးဖြစ်တတ်ပါတယ်</li>
+            </ul>
+            <p class="text-lg font-medium">
+              မေးခွန်းမေးတယ်ဆိုတာ တဖက်သားကို comfort ဖြစ်စေမှရပါတယ်။ Comfort ရှိမှ ကိုယ်သိချင်တဲ့အဖြေကိုသေချာရမှာပါ။
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section id="examples" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-14">
+          <span class="inline-block px-4 py-1.5 bg-blue-50 text-blue-700 text-sm font-medium rounded-full mb-4">Practical Examples</span>
+          <h2 class="text-3xl lg:text-4xl font-bold mb-3 font-en">See It In Action</h2>
+          <p class="text-lg text-gray-500 font-mm">ဥပမာတချို့နဲ့ကြည့်ကြရအောင်</p>
+        </div>
+
+        <!-- Example 1: Café Peak Hour -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-6 lg:p-8 mb-8 shadow-sm card-hover">
+          <div class="mb-6">
+            <span class="inline-block px-3 py-1 bg-gray-100 text-sm font-medium rounded-full mb-3">Peak Hour Café</span>
+            <p class="text-sm text-gray-600 font-en">
+              <strong>Hypothesis:</strong> Morning commuters (25–35) are leaving without purchasing because of 8+ minute wait times during peak hours (7–9am), resulting in 30% revenue loss.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- English -->
+            <div class="font-en space-y-6">
+              <!-- Leading -->
+              <div>
+                <h4 class="text-sm font-semibold text-red-600 uppercase tracking-wide mb-2">Leading Question</h4>
+                <p class="text-base text-gray-700 italic pl-4 border-l-2 border-red-200">
+                  "Did you leave because the wait time was too long?"
+                </p>
+                <p class="text-sm text-gray-500 mt-2">
+                  Assumes the cause • Narrows the answer • Confirms instead of tests
+                </p>
+              </div>
+              <!-- Better -->
+              <div>
+                <h4 class="text-sm font-semibold text-green-600 uppercase tracking-wide mb-2">Better Framing</h4>
+                <p class="text-base text-gray-700 italic pl-4 border-l-2 border-green-200 mb-3">
+                  "Can you walk me through what happened that morning?"
+                </p>
+                <p class="text-sm text-gray-600 font-medium mb-2">Probing follow-ups:</p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• "What did you notice when you came in?"</li>
+                  <li>• "How long did it feel?"</li>
+                  <li>• "What went through your mind?"</li>
+                  <li>• "At what point did you decide to leave?"</li>
+                  <li>• "What would have made you stay?"</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Burmese -->
+            <div class="font-mm space-y-6">
+              <!-- Leading -->
+              <div>
+                <h4 class="text-sm font-semibold text-red-600 uppercase tracking-wide mb-2 font-en">Leading Question</h4>
+                <p class="text-base text-gray-700 pl-4 border-l-2 border-red-200">
+                  "စောင့်ရတာကြာလို့ မဝယ်ဘဲ ထွက်သွားတာလား?"
+                </p>
+                <p class="text-sm text-gray-500 mt-2">
+                  အဖြေကို ကြိုယူဆထားပြီးသား
+                </p>
+              </div>
+              <!-- Better -->
+              <div>
+                <h4 class="text-sm font-semibold text-green-600 uppercase tracking-wide mb-2 font-en">Better Framing</h4>
+                <p class="text-base text-gray-700 pl-4 border-l-2 border-green-200 mb-3">
+                  "အဲ့နေ့က ဘယ်လိုဖြစ်သွားလဲ ပြောပြပါဦး?"
+                </p>
+                <p class="text-sm text-gray-600 font-medium mb-2">Probing follow-ups:</p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• "ဆိုင်ထဲဝင်ပြီးနောက် ဘာတွေဖြစ်ခဲ့လဲ?"</li>
+                  <li>• "Queue ကိုမြင်တော့ စိတ်ထဲမှာ ဘယ်လိုဖြစ်သွားလဲ?"</li>
+                  <li>• "ဘယ်လောက်ကြာတယ်လို့ ခံစားရလဲ?" </li>
+                  <li>• "တခြား cafe တွေမှာကော ဘယ်လောက်ကြာစောင့်ရလဲ" <br>(တခါတလေ negative feedback တွေမှာ comparative probing လို့ခေါ်တဲ့ တခြား solutions တွေအကြောင်း ထည့်မေးပေးရပါတယ်)</li>
+                  <li>• "ဘယ်အချိန်မှာ 'မစောင့်တော့ဘူး' လို့ ဆုံးဖြတ်လိုက်တာလဲ?"</li>
+                  <li>• "အဲတော့ နောက်ဆုံး စောင့်ဖြစ်လိုက်လား ထွက်သွားလိုက်တာလား"</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-gray-100">
+            <p class="text-sm text-gray-600 font-en">
+              <strong>Now you're uncovering:</strong> Perceived time vs actual time • Emotional threshold • Alternative choices • Trade-offs
+            </p>
+          </div>
+        </div>
+
+        <!-- Example 2: Checkout Process -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-6 lg:p-8 mb-8 shadow-sm card-hover">
+          <div class="mb-6">
+            <span class="inline-block px-3 py-1 bg-gray-100 text-sm font-medium rounded-full mb-3">Checkout Process</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- English -->
+            <div class="font-en space-y-6">
+              <!-- Leading -->
+              <div>
+                <h4 class="text-sm font-semibold text-red-600 uppercase tracking-wide mb-2">Leading Question</h4>
+                <p class="text-base text-gray-700 italic pl-4 border-l-2 border-red-200">
+                  "Was our checkout process confusing?"
+                </p>
+                <p class="text-sm text-gray-500 mt-2">
+                  Embeds your internal assumption
+                </p>
+              </div>
+              <!-- Better -->
+              <div>
+                <h4 class="text-sm font-semibold text-green-600 uppercase tracking-wide mb-2">Better Framing</h4>
+                <p class="text-base text-gray-700 italic pl-4 border-l-2 border-green-200 mb-3">
+                  "When you reached checkout, what was that experience like for you?"
+                </p>
+                <p class="text-sm text-gray-600 font-medium mb-2">Probing follow-ups:</p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• "What did you expect to happen?"</li>
+                  <li>• "Did anything surprise you?"</li>
+                  <li>• "Was there a moment you hesitated?"</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Burmese -->
+            <div class="font-mm space-y-6">
+              <!-- Leading -->
+              <div>
+                <h4 class="text-sm font-semibold text-red-600 uppercase tracking-wide mb-2 font-en">Leading Question</h4>
+                <p class="text-base text-gray-700 pl-4 border-l-2 border-red-200">
+                  "Checkout process က ရှုပ်လို့လား?"
+                </p>
+                <p class="text-sm text-gray-500 mt-2">
+                  သဘောတူအောင် မေးနေသလိုဖြစ်နေတယ်
+                </p>
+              </div>
+              <!-- Better -->
+              <div>
+                <h4 class="text-sm font-semibold text-green-600 uppercase tracking-wide mb-2 font-en">Better Framing</h4>
+                <p class="text-base text-gray-700 pl-4 border-l-2 border-green-200 mb-3">
+                  "Checkout ရောက်တဲ့အချိန် ဘယ်လိုခံစားရလဲ?"
+                </p>
+                <p class="text-sm text-gray-600 font-medium mb-2">Probing follow-ups:</p>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• "ဘာဖြစ်မယ်လို့ မျှော်လင့်ထားလဲ?"</li>
+                  <li>• "(ကောင်းတာဖြစ်ဖြစ်ဆိုးတာဖြစ်ဖြစ်) ထင်သလိုမဖြစ်ခဲ့တဲ့ နေရာတွေရှိလား?"</li>
+                  <li>• "တစ်ခါလောက် ရပ်ပြီး စဉ်းစားခဲ့ရတဲ့နေရာရှိလား?"</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-gray-100">
+            <p class="text-sm text-gray-600 font-en">
+              You are not validating confusion. <strong>You are discovering friction.</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Comparison Table -->
+        <div class="bg-white border border-gray-100 rounded-2xl p-6 lg:p-8 shadow-sm card-hover">
+          <h3 class="text-xl font-semibold mb-6 font-en">Leading vs Neutral: Quick Comparison</h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- English -->
+            <div class="font-en">
+              <div class="mb-6">
+                <h4 class="text-sm font-semibold text-red-600 uppercase tracking-wide mb-3">Leading</h4>
+                <ul class="text-base text-gray-700 space-y-2">
+                  <li>"You found it difficult, right?"</li>
+                  <li>"You prefer faster service, don't you?"</li>
+                  <li>"Price was the main issue, correct?"</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-green-600 uppercase tracking-wide mb-3">Neutral</h4>
+                <ul class="text-base text-gray-700 space-y-2">
+                  <li>"How did you find it?"</li>
+                  <li>"What mattered most to you there?"</li>
+                  <li>"What influenced your decision?"</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Burmese -->
+            <div class="font-mm">
+              <div class="mb-6">
+                <h4 class="text-sm font-semibold text-red-600 uppercase tracking-wide mb-3 font-en">Leading</h4>
+                <ul class="text-base text-gray-700 space-y-2">
+                  <li>"ခက်သွားတယ် မဟုတ်လား?"</li>
+                  <li>"မြန်တာကို ပိုကြိုက်တယ်မဟုတ်လား?"</li>
+                  <li>"ဈေးကြီးနေတယ်မဟုတ်လား?"</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="text-sm font-semibold text-green-600 uppercase tracking-wide mb-3 font-en">Neutral</h4>
+                <ul class="text-base text-gray-700 space-y-2">
+                  <li>"လိုချင်တာကို ဘယ်လိုရှာလိုက်လဲ?"</li>
+                  <li>"ဒီဆုံးဖြတ်ချက်မှာ ဘာကအရေးအပါဆုံးလဲ?"</li>
+                  <li>"ဝယ်မယ်မဝယ်ဘူးဆိုတာ ဘယ်လိုဆုံးဖြတ်လဲ?"</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Probing Ladder Framework -->
+    <section id="framework" class="py-16 lg:py-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- English -->
+          <div class="font-en">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">The Probing Ladder</h2>
+            <p class="text-base text-gray-600 mb-8">
+              Insight deepens as you move down the ladder.
+            </p>
+            <div class="ladder space-y-4 py-4">
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-50 text-blue-600 rounded-full text-sm font-bold border-2 border-blue-200">1</span>
+                <p class="font-medium">What happened?</p>
+              </div>
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-100 text-blue-700 rounded-full text-sm font-bold border-2 border-blue-300">2</span>
+                <p class="font-medium">What did you do next?</p>
+              </div>
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-200 text-blue-800 rounded-full text-sm font-bold border-2 border-blue-400">3</span>
+                <p class="font-medium">What were you thinking?</p>
+              </div>
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-300 text-blue-900 rounded-full text-sm font-bold border-2 border-blue-500">4</span>
+                <p class="font-medium">How did that feel?</p>
+              </div>
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-500 text-white rounded-full text-sm font-bold border-2 border-blue-600">5</span>
+                <p class="font-medium">Why did that matter?</p>
+              </div>
+            </div>
+          </div>
+          <!-- Burmese -->
+          <div class="font-mm">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">Probing Ladder</h2>
+            <p class="text-base text-gray-600 mb-8">
+              တခါတလေပြောတာကိုတန်းမမှတ်လိုက်ပဲ အဆင့်ဆင့်ဆက်မေးရတာတွေရှိပါတယ်
+            </p>
+            <div class="ladder space-y-4 py-4">
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-50 text-blue-600 rounded-full text-sm font-bold border-2 border-blue-200 font-en">1</span>
+                <p class="font-medium">ဘာဖြစ်သွားလဲ?</p>
+              </div>
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-100 text-blue-700 rounded-full text-sm font-bold border-2 border-blue-300 font-en">2</span>
+                <p class="font-medium">အဲ့ဒီနောက် ဘာလုပ်ခဲ့လဲ?</p>
+              </div>
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-200 text-blue-800 rounded-full text-sm font-bold border-2 border-blue-400 font-en">3</span>
+                <p class="font-medium">အဲ့အချိန်မှာ ဘာစဉ်းစားနေခဲ့လဲ?</p>
+              </div>
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-300 text-blue-900 rounded-full text-sm font-bold border-2 border-blue-500 font-en">4</span>
+                <p class="font-medium">ဘယ်လိုခံစားရလဲ?</p>
+              </div>
+              <div class="ladder-rung flex items-center gap-4 p-4">
+                <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-blue-500 text-white rounded-full text-sm font-bold border-2 border-blue-600 font-en">5</span>
+                <p class="font-medium">ဘာကြောင့်ဒါကအရေးကြီးတာလဲ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fine print -->
+        <div class="mt-10 pt-8 border-t border-gray-200">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12">
+            <p class="text-sm text-gray-500 font-en">
+              <strong>Note:</strong> You don't have to ask all of these questions out loud. Think of this as a playbook — a guide for recognizing signals and knowing where to probe deeper.
+            </p>
+            <p class="text-sm text-gray-500 font-mm">
+              <strong>မှတ်ချက်:</strong> ဒီမေးခွန်းတွေအားလုံးကို တခုခြင်းထုတ်မေးစရာမလိုပါဘူး။ Checklist တခုလို playbook တစ်ခုလို သဘောထားပြီးတော့ ဖြေသွားတဲ့ထဲ ဘာကိုဆက်ပြီး probe လုပ်ရမလဲဆိုတဲ့ signal တွေကို သိဖို့အတွက် guide တစ်ခုအနေနဲ့သုံးပါ။
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Researcher Readiness -->
+    <section class="py-16 lg:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- English -->
+          <div class="font-en">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">Researcher Readiness</h2>
+            <p class="text-lg text-gray-700 mb-6">
+              It's not just language. It's mindset.
+            </p>
+
+            <div class="mb-8">
+              <h3 class="text-lg font-semibold mb-4">Maintain Objectivity</h3>
+              <p class="text-base text-gray-600 mb-3">Don't:</p>
+              <ul class="text-base text-gray-600 space-y-2 mb-4">
+                <li>• Assume motives</li>
+                <li>• Lead participants</li>
+                <li>• Suggest solutions mid-interview</li>
+              </ul>
+              <p class="text-base text-gray-600 mb-2">Instead ask:</p>
+              <ul class="text-base text-gray-700 space-y-1 italic">
+                <li>"What makes you say that?"</li>
+                <li>"Can you tell me more?"</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-semibold mb-4">Manage Interview Flow</h3>
+              <p class="text-base text-gray-600 mb-2"><strong>For dominant talkers:</strong></p>
+              <ul class="text-base text-gray-600 space-y-1 mb-4">
+                <li>• Gently redirect</li>
+                <li>• Use time markers</li>
+              </ul>
+              <p class="text-base text-gray-600 mb-2"><strong>For quiet participants:</strong></p>
+              <ul class="text-base text-gray-600 space-y-1">
+                <li>• Use silence (count to five)</li>
+                <li>• Ask specific prompts</li>
+              </ul>
+            </div>
+          </div>
+          <!-- Burmese -->
+          <div class="font-mm">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">Researcher Readiness</h2>
+            <p class="text-lg text-gray-700 mb-6">
+              တခါတလေ ဘာသာစကားချည်းပဲမဟုတ်ပဲ mindset ကလဲ အရေးကြီးပါတယ်။
+            </p>
+
+            <div class="mb-8">
+              <h3 class="text-lg font-semibold mb-4">တတ်နိုင်သလောက် Objectivity (ဓမ္မဓိဌာန်ကျအောင်) ထိန်းသိမ်းပါ</h3>
+              <p class="text-base text-gray-600 mb-3">မေးနေတဲ့အချိန်မှာ</p>
+              <ul class="text-base text-gray-600 space-y-2 mb-4">
+                <li>• ကိုယ်ထင်တာကို ထည့်မပြောပါနဲ့</li>
+                <li>• လမ်းညွှန်သလို (leading questions) မမေးပါနဲ့</li>
+                <li>• အဖြေမရသေးခင် ဘာလေးလုပ်မယ်ဆိုရင်ကောဆိုတဲ့ solution တွေ မပြောပါနဲ့</li>
+              </ul>
+              <p class="text-base text-gray-600 mb-2">ဒီလိုမေးပါ</p>
+              <ul class="text-base text-gray-700 space-y-1">
+                <li>"ဘာကြောင့် အဲ့လိုထင်လဲ?"</li>
+                <li>"စောစောက *** အကြောင်းပြောသွားတာလေး နည်းနည်းထပ်ပြောပြပါဦး?"</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="text-lg font-semibold mb-4">Interview Flow ကို ထိန်းပါ</h3>
+              <p class="text-base text-gray-600 mb-2"><strong>စကားအများကြီးပြောတတ်တဲ့သူမျိုးနဲ့ဆို</strong></p>
+              <p class="text-base text-gray-600 mb-4">ရုတ်တရက်တားလိုက်တာမျိုးမဟုတ်ပဲ အဓိက မေးနေတဲ့ topic ကို ပြန်လှည့်ပေးပါ</p>
+              <p class="text-base text-gray-600 mb-2"><strong>စကားနည်းတဲ့သူတွေနဲ့တွေ့တဲ့အခါ</strong></p>
+              <p class="text-base text-gray-600">အဖြေထွက်ဖို့မလောပါနဲ့ စိတ်ထဲကနေ Count to five လုပ်ပြီးမှ နည်းနည်း probe လုပ်ပေးပါ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who This Is For -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- English -->
+          <div class="font-en">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">Who This Is For</h2>
+            <ul class="text-base text-gray-700 space-y-3">
+              <li>• Product teams running discovery</li>
+              <li>• CX teams conducting customer interviews</li>
+              <li>• NGOs doing field research</li>
+              <li>• Consultants training junior interviewers</li>
+              <li>• Organizations working across English and Burmese</li>
+            </ul>
+          </div>
+          <!-- Burmese -->
+          <div class="font-mm">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">ဒါတွေသတိထားမယ်ဆိုရင် ဒီအခြေအနေတွေမှာအသုံးဝင်ပါလိမ့်မယ်</h2>
+            <ul class="text-base text-gray-700 space-y-3">
+              <li>• Product team တွေ discovery လုပ်တဲ့အခါ</li>
+              <li>• CX team တွေ customer interview လုပ်တဲ့အခါ</li>
+              <li>• NGO တွေ field research လုပ်တဲ့အခါ</li>
+              <li>• Junior interviewer တွေကို train လုပ်ချင်တဲ့ organization တွေ</li>
+              <li>• English နဲ့ Burmese ကြားမှာ အလုပ်လုပ်နေတဲ့ team တွေ</li>
+            </ul>
+            <p class="text-base text-gray-600 mt-4">အတွက် အများကြီးအထောက်အကူပြုပါလိမ့်မယ်။</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contact" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <!-- English -->
+          <div class="font-en">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6">Better Questions. Better Probing. In Two Languages.</h2>
+            <p class="text-base text-gray-600 mb-4">
+              Research doesn't fail because teams don't care.
+            </p>
+            <p class="text-base text-gray-600 mb-6">
+              It fails because:
+            </p>
+            <ul class="text-base text-gray-700 space-y-2 mb-8">
+              <li>• We validate instead of explore</li>
+              <li>• We translate instead of adapt</li>
+              <li>• We read instead of listen</li>
+            </ul>
+            <p class="text-lg font-medium mb-8">
+              Stop reading your research question.<br>
+              <strong>Start listening like a researcher.</strong>
+            </p>
+            <a href="http://linkedin.com/in/pmtheint" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3.5 bg-text text-white font-medium rounded-xl hover:bg-gray-800 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+              Get in Touch
+            </a>
+          </div>
+          <!-- Burmese -->
+          <div class="font-mm">
+            <h2 class="text-2xl lg:text-3xl font-semibold mb-6"> ဘာသာစကားနှစ်မျိုးနဲ့ အလုပ်လုပ်ရတဲ့အခါ probing က ပညာသားပါရပါတယ်</h2>
+            <p class="text-base text-gray-600 mb-4">
+              တခါတလေ research လုပ်ပြီး ဘာဆက်လုပ်ရမှန်းမသိတော့တာမျိုးက team တွေအလုပ်မလုပ်တတ်လို့မဟုတ်ပါဘူး။
+            </p>
+            <p class="text-base text-gray-600 mb-6">
+              ဘာတွေဖြစ်တတ်လဲဆိုတော့
+            </p>
+            <ul class="text-base text-gray-700 space-y-2 mb-8">
+              <li>• စူးစမ်းရှာဖွေမယ့်အစား confirm လုပ်ချင်ဇောနဲ့မေးနေတာ</li>
+              <li>• Adapt လုပ်မယ့်အစား တိုက်ရိုက်ဘာသာပြန်နေတာ</li>
+              <li>• နားထောင်မယ့်အစား စာဖတ်ပြနေတာ</li>
+            </ul>
+            <p class="text-lg font-medium">
+              Research question ကိုဖတ်ပြနေတာတွေရပ်ပြီးတော့<br>
+              <strong>Researcher တယောက်လို နားထောင်တဲ့အကျင့်လေးလုပ်ယူပါ။</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-8 pb-20 border-t border-gray-200">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-sm text-gray-500">&copy; 2026 <a href="https://phyumon.com" target="_blank" rel="noopener noreferrer" class="hover:text-text transition-colors">Mon</a>. All rights reserved.</p>
+      <a href="http://linkedin.com/in/pmtheint" target="_blank" rel="noopener noreferrer" class="text-sm text-gray-600 hover:text-text transition-colors">Contact</a>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Bar -->
+  <div class="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-gray-900 to-gray-800 text-white py-3.5 px-6 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <p class="text-sm text-gray-200">👋🏼 I'm Mon. I consult and teach UX research. This is one of my teaching aids.</p>
+      <a href="https://phyumon.com" target="_blank" rel="noopener noreferrer" class="flex-shrink-0 text-sm font-medium px-5 py-2 bg-white text-gray-900 rounded-full hover:bg-gray-100 hover:shadow-md transition-all">
+        More about me
+      </a>
+    </div>
+  </div>
+</body>
+</html>
